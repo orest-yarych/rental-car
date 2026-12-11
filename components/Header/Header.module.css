@@ -1,0 +1,32 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.link {
+  display: block;
+  padding: 24px 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+  transition:
+    color var(--transition),
+    text-decoration var(--transition);
+}
+
+.active {
+  text-decoration: underline;
+  color: var(--light-blue);
+}
+
+.logo {
+  padding: 24px 0;
+}
+
+.navList {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+}
