@@ -68,3 +68,7 @@ img {
   padding-inline: 120px;
   margin-inline: auto;
 }
+
+section {
+  background-color: var(--bg);
+}

@@ -1,0 +1,206 @@
+.form {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.33;
+  color: var(--gray);
+}
+
+.select {
+  width: 244px;
+  height: 44px;
+  padding: 12px 16px;
+
+  border: none;
+  border-radius: 12px;
+
+  background-color: var(--white);
+  color: var(--main);
+
+  font: inherit;
+
+  cursor: pointer;
+}
+
+.select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.select:focus-visible {
+  outline: 2px solid var(--light-blue);
+  outline-offset: 2px;
+}
+
+:global(.filterSelect__control) {
+  width: 244px;
+  height: 44px;
+  min-height: 44px;
+  box-sizing: border-box;
+  border: none !important;
+  border-radius: 12px !important;
+  background: var(--white) !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+}
+
+:global(.filterSelect__control--is-focused) {
+  outline: 2px solid var(--light-blue);
+  outline-offset: 2px;
+}
+
+:global(.filterSelect__value-container) {
+  padding: 0 16px !important;
+}
+
+:global(.filterSelect__single-value),
+:global(.filterSelect__placeholder) {
+  margin: 0 !important;
+  color: var(--main) !important;
+  font: inherit;
+}
+
+:global(.filterSelect__placeholder) {
+  color: var(--gray) !important;
+}
+
+:global(.filterSelect__indicators) {
+  padding-right: 10px;
+}
+
+:global(.filterSelect__indicator-separator) {
+  display: none;
+}
+
+:global(.filterSelect__dropdown-indicator) {
+  color: var(--main) !important;
+}
+
+:global(.filterSelect__menu) {
+  z-index: 2;
+  margin-top: 6px !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--main) 12%, transparent) !important;
+}
+
+:global(.filterSelect__menu-list) {
+  max-height: 240px;
+  padding: 8px 0 !important;
+}
+
+:global(.filterSelect__option) {
+  padding: 8px 24px !important;
+  color: var(--gray) !important;
+  cursor: pointer !important;
+}
+
+:global(.filterSelect__option--is-focused) {
+  background: var(--inputs) !important;
+  color: var(--main) !important;
+}
+
+:global(.filterSelect__option--is-selected) {
+  background: var(--white) !important;
+  color: var(--main) !important;
+}
+
+/* Mileage */
+
+.mileage {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.mileage legend {
+  margin-bottom: 8px;
+  padding: 0;
+}
+
+.mileageFields {
+  display: flex;
+}
+
+.input {
+  width: 160px;
+  height: 44px;
+  padding: 12px 24px;
+
+  border: none;
+  background-color: var(--white);
+  color: var(--main);
+
+  font: inherit;
+}
+
+.input:first-child {
+  border-radius: 12px 0 0 12px;
+  border-right: 1px solid var(--gray-light);
+}
+
+.input:last-child {
+  border-radius: 0 12px 12px 0;
+}
+
+.input::placeholder {
+  color: var(--gray);
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--light-blue);
+  outline-offset: -2px;
+}
+
+/* Search button */
+
+.searchButton {
+  min-width: 156px;
+  height: 44px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.clearButton {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--gray);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.clearButton:hover {
+  color: var(--button-hover);
+}
+
+/* Error */
+
+.error {
+  flex-basis: 100%;
+  text-align: center;
+  color: var(--error);
+  font-size: 12px;
+}

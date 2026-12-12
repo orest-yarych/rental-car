@@ -1,0 +1,24 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 32px;
+  row-gap: 48px;
+
+  margin-top: 62px;
+  margin-bottom: 46px;
+}
+
+.card {
+  width: calc((100% - 32px * 3) / 4);
+  overflow: hidden;
+
+  display: flex;
+  justify-content: flex-start;
+  flex-direction: column;
+
+  border-radius: 16px;
+  padding: 16px;
+  min-height: 464px;
+
+  background: var(--white);
+}
