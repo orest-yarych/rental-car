@@ -4,6 +4,7 @@ import {
   CarsResponse,
   GetCarsParams,
 } from '@/types/cars';
+import { cache } from 'react';
 import { api } from './api';
 
 export interface BookingFormData {
@@ -29,10 +30,10 @@ export async function getCarsFilters(): Promise<CarFiltersResponse> {
   return data;
 }
 
-export async function getCarById(carId: string): Promise<Car> {
+export const getCarById = cache(async (carId: string): Promise<Car> => {
   const { data } = await api.get<Car>(`/cars/${carId}`);
   return data;
-}
+});
 
 export async function createBookingRequest(
   carId: string,

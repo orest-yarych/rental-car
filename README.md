@@ -1,36 +1,122 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RentalCar
 
-## Getting Started
+RentalCar — вебзастосунок для пошуку та оренди автомобілів. Користувач може
+переглядати каталог авто, фільтрувати результати, відкривати деталі автомобіля
+та надсилати заявку на оренду.
 
-First, run the development server:
+## Demo
+
+- GitHub репозиторій:
+  [orest-yarych/rental-car](https://github.com/orest-yarych/rental-car)
+- Жива сторінка:
+  [rental-car-virid-zeta.vercel.app](https://rental-car-virid-zeta.vercel.app/)
+
+## Основний функціонал
+
+- hero-секція на домашній сторінці;
+- перехід до каталогу через кнопку `View Catalog`;
+- список автомобілів із бекенду;
+- фільтрація за брендом, ціною та пробігом;
+- backend-фільтрація з підтримкою мінімального та максимального пробігу;
+- пагінація у форматі `Load More`;
+- відкриття сторінки деталей автомобіля в новій вкладці;
+- детальна інформація про автомобіль;
+- форма бронювання автомобіля;
+- відправка заявки на API;
+- toast-повідомлення про успішні та невдалі запити;
+- loader під час асинхронних запитів;
+- обробка помилок завантаження каталогу, фільтрів і деталей автомобіля.
+
+## Технології
+
+- Next.js 16;
+- React 19;
+- TypeScript;
+- Next.js App Router;
+- TanStack Query;
+- Formik та Yup;
+- Axios;
+- React Select;
+- React Hot Toast;
+- CSS Modules;
+- modern-normalize.
+
+## Сторінки
+
+| URL                | Опис                                      |
+| ------------------ | ----------------------------------------- |
+| `/`                | Домашня сторінка з hero-секцією           |
+| `/catalog`         | Каталог автомобілів, фільтри та пагінація |
+| `/catalog/[carId]` | Деталі автомобіля та форма бронювання     |
+
+## API
+
+Застосунок використовує Rental Car API:
+
+`https://car-rental-api.goit.study`
+
+Основні endpoints:
+
+- `GET /cars` — отримання списку автомобілів;
+- `GET /cars/filters` — отримання доступних фільтрів;
+- `GET /cars/{carId}` — отримання деталей автомобіля;
+- `POST /cars/{carId}/booking-requests` — створення заявки на бронювання.
+
+Документація API:
+[car-rental-api.goit.study/api-docs](https://car-rental-api.goit.study/api-docs/).
+
+## Встановлення та запуск
+
+### Вимоги
+
+- Node.js 20 або новіше;
+- npm.
+
+### Встановлення залежностей
+
+```bash
+npm install
+```
+
+### Запуск у режимі розробки
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Відкрийте [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Перевірка production build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+### Перевірка lint
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run lint
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Структура проєкту
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```text
+app/
+├── catalog/
+│   ├── [carId]/       # сторінка деталей автомобіля
+│   ├── Catalog.client.tsx
+│   └── page.tsx
+├── page.tsx           # домашня сторінка
+└── layout.tsx
 
-## Deploy on Vercel
+components/            # UI-компоненти
+lib/api/               # API-сервіс та HTTP-клієнт
+lib/queries/           # TanStack Query конфігурація
+types/                 # TypeScript-типи
+public/                # зображення, логотип та SVG-спрайт
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Автор
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Orest Yarych

@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import type { Metadata } from 'next';
 import css from './page.module.css';
 import { getCarById } from '@/lib/api/cars';
 import BookingForm from '@/components/BookingForm/BookingForm';
@@ -7,6 +8,24 @@ import clsx from 'clsx';
 
 interface CarDetailsPageProps {
   params: Promise<{ carId: string }>;
+}
+
+export async function generateMetadata({
+  params,
+}: CarDetailsPageProps): Promise<Metadata> {
+  const { carId } = await params;
+  const car = await getCarById(carId);
+  const carName = `${car.brand} ${car.model}`;
+
+  return {
+    title: `${carName} | RentalCar`,
+    description: car.description,
+    openGraph: {
+      title: `${carName} | RentalCar`,
+      description: car.description,
+      images: [{ url: car.img, alt: carName }],
+    },
+  };
 }
 
 export default async function CarDetailsPage({ params }: CarDetailsPageProps) {

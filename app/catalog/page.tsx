@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { carsQueryOptions } from '@/lib/queries/cars';
 import {
   dehydrate,
@@ -6,6 +7,12 @@ import {
 } from '@tanstack/react-query';
 import CatalogClient from './Catalog.client';
 import { getCarsFilters } from '@/lib/api/cars';
+
+export const metadata: Metadata = {
+  title: 'Car Catalog | RentalCar',
+  description:
+    'Browse available rental cars and find the right vehicle for your next journey.',
+};
 
 export default async function CatalogPage() {
   const queryClient = new QueryClient();
