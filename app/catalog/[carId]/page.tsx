@@ -16,13 +16,20 @@ export async function generateMetadata({
   const { carId } = await params;
   const car = await getCarById(carId);
   const carName = `${car.brand} ${car.model}`;
+  const carDescription = [
+    `${carName}, ${car.year}.`,
+    car.description,
+    `Location: ${car.location.city}, ${car.location.country}.`,
+    `Mileage: ${car.mileage.toLocaleString('en-US')} km.`,
+    `Rental price: $${car.rentalPrice}.`,
+  ].join(' ');
 
   return {
     title: `${carName} | RentalCar`,
-    description: car.description,
+    description: carDescription,
     openGraph: {
       title: `${carName} | RentalCar`,
-      description: car.description,
+      description: carDescription,
       images: [{ url: car.img, alt: carName }],
     },
   };
