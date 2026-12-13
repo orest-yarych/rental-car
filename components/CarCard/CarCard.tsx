@@ -22,8 +22,6 @@ export default function CarCard({ car, isEager }: CarCardProps) {
     location,
   } = car;
 
-  const formattedMileage = mileage.toLocaleString('en-US').replaceAll(',', ' ');
-
   return (
     <>
       <Image
