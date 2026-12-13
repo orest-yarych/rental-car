@@ -4,58 +4,62 @@ import Button from '@/components/Button/Button';
 import CarList from '@/components/CarList/CarList';
 import { carsQueryOptions } from '@/lib/queries/cars';
 import { CarFilters } from '@/types/cars';
-import { useInfiniteQuery } from '@tanstack/react-query';
+import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import css from './Catalog.module.css';
 import clsx from 'clsx';
 import Filters from '@/components/Filters/Filters';
+import NoCarsFound from '@/components/NoCarsFound/NoCarsFound';
+import Loader from '@/components/Loader/Loader';
 
 export default function CatalogClient() {
   const [filters, setFilters] = useState<CarFilters>({});
+  const [filtersResetKey, setFiltersResetKey] = useState(0);
 
   const {
     data,
     isPending,
     isError,
+    isSuccess,
     isFetching,
-    isFetchNextPageError,
+    isPlaceholderData,
+    isFetchingNextPage,
     hasNextPage,
     fetchNextPage,
-    refetch,
-    isFetchingNextPage,
-  } = useInfiniteQuery({ ...carsQueryOptions(filters), refetchOnMount: false });
+  } = useInfiniteQuery({
+    ...carsQueryOptions(filters),
+    refetchOnMount: false,
+    placeholderData: keepPreviousData,
+  });
 
   const cars = data?.pages.flatMap(page => page.cars) ?? [];
+
+  const isFiltering = isFetching && isPlaceholderData;
 
   const handleSearch = (values: CarFilters) => {
     setFilters(values);
   };
 
+  const handleReset = () => {
+    setFilters({});
+    setFiltersResetKey(key => key + 1);
+  };
+
   return (
     <section className={clsx(css.catalog, 'container')}>
-      <Filters onSearch={handleSearch} />
+      <Filters onSearch={handleSearch} resetKey={filtersResetKey} />
 
-      {isPending && <p>Loading cars...</p>}
+      <div className={css.listWrapper} aria-busy={isPending || isFiltering}>
+        {isError && <p>Failed to load cars.</p>}
 
-      {isError && !data && (
-        <div>
-          <p>Failed to load cars.</p>
+        {cars.length > 0 && <CarList cars={cars} />}
 
-          <button type="button" onClick={() => refetch()}>
-            Try again
-          </button>
-        </div>
-      )}
+        {isSuccess && !isFiltering && cars.length === 0 && (
+          <NoCarsFound onReset={handleReset} />
+        )}
 
-      {data && cars.length === 0 && (
-        <p>No cars found matching your criteria.</p>
-      )}
-
-      {cars.length > 0 && <CarList cars={cars} />}
-
-      {isFetchNextPageError && (
-        <p>Failed to load more cars. Please try again.</p>
-      )}
+        {(isPending || isFiltering) && <Loader />}
+      </div>
 
       {hasNextPage && (
         <Button

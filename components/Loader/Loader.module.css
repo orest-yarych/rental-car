@@ -1,0 +1,65 @@
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+
+  background-color: rgba(246, 246, 246, 0.9);
+}
+
+.content {
+  position: sticky;
+  top: max(0px, calc(50dvh - 140px));
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 520px;
+  max-width: 90%;
+  min-height: 280px;
+  margin-inline: auto;
+  padding: 40px;
+
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+}
+
+.spinner {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 32px;
+
+  border: 6px solid #f6f6f6;
+  border-top-color: var(--button);
+  border-radius: 50%;
+
+  animation: spin 1s linear infinite;
+}
+
+.title {
+  margin: 0 0 16px;
+
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.33;
+  color: var(--main);
+}
+
+.description {
+  max-width: 260px;
+  margin: 0;
+
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--main);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

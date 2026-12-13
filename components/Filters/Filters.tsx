@@ -14,6 +14,7 @@ import { CarFilters } from '@/types/cars';
 
 interface FiltersProps {
   onSearch: (filters: CarFilters) => void;
+  resetKey: number;
 }
 
 interface FormValues {
@@ -41,7 +42,7 @@ const handleMileageChange = (
   setFieldValue(name, value.replace(/\D/g, ''));
 };
 
-export default function Filters({ onSearch }: FiltersProps) {
+export default function Filters({ onSearch, resetKey }: FiltersProps) {
   const { data, isPending, isError } = useQuery({
     queryKey: ['carsFilters'],
     queryFn: getCarsFilters,
@@ -78,7 +79,11 @@ export default function Filters({ onSearch }: FiltersProps) {
   };
 
   return (
-    <Formik initialValues={initialValues} onSubmit={handleSubmit}>
+    <Formik
+      key={resetKey}
+      initialValues={initialValues}
+      onSubmit={handleSubmit}
+    >
       {({ values, setFieldValue, resetForm }) => (
         <Form className={css.form}>
           <label className={css.field}>

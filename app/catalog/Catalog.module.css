@@ -10,3 +10,8 @@
   width: 156px;
   margin: 0 auto;
 }
+
+.listWrapper {
+  position: relative;
+  min-height: 400px;
+}
