@@ -58,7 +58,7 @@ export default function CarCard({ car, isEager }: CarCardProps) {
           <span className={css.feature}>{mileage} km</span>
         </div>
       </div>
-      <ButtonLink href={`/catalog/${id}`} className={css.btn}>
+      <ButtonLink href={`/catalog/${id}`} className={css.btn} target="_blank">
         Read More
       </ButtonLink>
     </>

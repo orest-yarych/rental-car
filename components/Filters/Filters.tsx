@@ -5,8 +5,11 @@ import type { FormikHelpers } from 'formik';
 import { useQuery } from '@tanstack/react-query';
 import Select from 'react-select';
 import type { ChangeEvent } from 'react';
+import { useEffect } from 'react';
+import toast from 'react-hot-toast';
 
 import Button from '@/components/Button/Button';
+import { getErrorMessage } from '@/lib/api/api';
 
 import css from './Filters.module.css';
 import { getCarsFilters } from '@/lib/api/cars';
@@ -43,11 +46,19 @@ const handleMileageChange = (
 };
 
 export default function Filters({ onSearch, resetKey }: FiltersProps) {
-  const { data, isPending, isError } = useQuery({
+  const { data, error, isPending, isError } = useQuery({
     queryKey: ['carsFilters'],
     queryFn: getCarsFilters,
     staleTime: Infinity,
   });
+
+  useEffect(() => {
+    if (isError) {
+      toast.error(getErrorMessage(error, 'Failed to load filter options.'), {
+        id: 'cars-filters-error',
+      });
+    }
+  }, [error, isError]);
 
   const prices = data
     ? Array.from(
@@ -68,13 +79,19 @@ export default function Filters({ onSearch, resetKey }: FiltersProps) {
     data?.brands.map(brand => ({ value: brand, label: brand })) ?? [];
 
   const handleSubmit = (values: FormValues) => {
+    const hasFilters = Object.values(values).some(value => value.trim() !== '');
+
+    if (!hasFilters) {
+      toast.error('Please select at least one filter.');
+      return;
+    }
+
     const filters: CarFilters = {
       brand: values.brand || undefined,
       price: values.rentalPrice ? Number(values.rentalPrice) : undefined,
       minMileage: values.minMileage ? Number(values.minMileage) : undefined,
       maxMileage: values.maxMileage ? Number(values.maxMileage) : undefined,
     };
-    console.log(filters);
     onSearch(filters);
   };
 
@@ -181,11 +198,6 @@ export default function Filters({ onSearch, resetKey }: FiltersProps) {
             </button>
           </div>
 
-          {isError && (
-            <p role="alert" className={css.error}>
-              Failed to load filter options.
-            </p>
-          )}
         </Form>
       )}
     </Formik>

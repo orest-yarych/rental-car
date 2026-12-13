@@ -5,12 +5,14 @@ import CarList from '@/components/CarList/CarList';
 import { carsQueryOptions } from '@/lib/queries/cars';
 import { CarFilters } from '@/types/cars';
 import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import toast from 'react-hot-toast';
 import css from './Catalog.module.css';
 import clsx from 'clsx';
 import Filters from '@/components/Filters/Filters';
 import NoCarsFound from '@/components/NoCarsFound/NoCarsFound';
 import Loader from '@/components/Loader/Loader';
+import { getErrorMessage } from '@/lib/api/api';
 
 export default function CatalogClient() {
   const [filters, setFilters] = useState<CarFilters>({});
@@ -18,6 +20,7 @@ export default function CatalogClient() {
 
   const {
     data,
+    error,
     isPending,
     isError,
     isSuccess,
@@ -34,7 +37,17 @@ export default function CatalogClient() {
 
   const cars = data?.pages.flatMap(page => page.cars) ?? [];
 
+  useEffect(() => {
+    if (isError) {
+      toast.error(getErrorMessage(error, 'Failed to load cars.'), {
+        id: 'cars-error',
+      });
+    }
+  }, [error, isError]);
+
   const isFiltering = isFetching && isPlaceholderData;
+
+  const isLoading = isPending || isFiltering || isFetchingNextPage;
 
   const handleSearch = (values: CarFilters) => {
     setFilters(values);
@@ -50,15 +63,13 @@ export default function CatalogClient() {
       <Filters onSearch={handleSearch} resetKey={filtersResetKey} />
 
       <div className={css.listWrapper} aria-busy={isPending || isFiltering}>
-        {isError && <p>Failed to load cars.</p>}
-
         {cars.length > 0 && <CarList cars={cars} />}
 
         {isSuccess && !isFiltering && cars.length === 0 && (
           <NoCarsFound onReset={handleReset} />
         )}
 
-        {(isPending || isFiltering) && <Loader />}
+        {isLoading && <Loader />}
       </div>
 
       {hasNextPage && (

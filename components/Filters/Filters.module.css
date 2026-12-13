@@ -196,11 +196,3 @@
   color: var(--button-hover);
 }
 
-/* Error */
-
-.error {
-  flex-basis: 100%;
-  text-align: center;
-  color: var(--error);
-  font-size: 12px;
-}

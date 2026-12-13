@@ -1,0 +1,120 @@
+.booking {
+  margin-top: 40px;
+  padding: 32px;
+
+  min-height: 480px;
+
+  border: none;
+  border-radius: 16px;
+  background-color: var(--white);
+  box-shadow: none;
+}
+
+.title {
+  margin-bottom: 8px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.33;
+  color: var(--main);
+}
+
+.subtitle {
+  margin-bottom: 24px;
+  color: var(--gray);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field:has(.textarea) {
+  min-height: 119px;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  outline: none;
+  background-color: var(--inputs);
+  color: var(--main);
+  font: inherit;
+  transition:
+    border-color var(--transition),
+    background-color var(--transition);
+}
+
+.input {
+  padding: 12px 20px;
+  height: 48px;
+}
+
+.textarea {
+  padding: 12px 20px 56px;
+  height: 88px;
+  overflow: hidden;
+  resize: none;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--gray);
+}
+
+.input:focus,
+.textarea:focus {
+  border-color: var(--light-blue);
+  background-color: var(--white);
+}
+
+.invalid {
+  border-color: var(--error);
+  background-color: var(--error-light);
+}
+
+.error {
+  color: var(--error);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.floatingLabel {
+  position: absolute;
+  top: -6px;
+  left: 12px;
+  z-index: 1;
+  padding-inline: 2px;
+  background-color: var(--error-light);
+  color: var(--error);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.errorIcon {
+  position: absolute;
+  top: 14px;
+  right: 12px;
+  color: var(--error);
+  fill: currentColor;
+}
+
+.textareaErrorIcon {
+  top: 42px;
+}
+
+.submit {
+  width: 100%;
+  margin-top: 8px;
+}

@@ -11,6 +11,7 @@ export interface Car {
   features: string[];
   rentalPrice: string;
   rentalCompany: string;
+  stockNumber: string;
   location: {
     country: string;
     city: string;

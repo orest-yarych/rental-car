@@ -7,7 +7,7 @@ import {
 import CatalogClient from './Catalog.client';
 import { getCarsFilters } from '@/lib/api/cars';
 
-export default async function Catalog() {
+export default async function CatalogPage() {
   const queryClient = new QueryClient();
 
   await Promise.all([
